@@ -283,3 +283,6 @@ nav.side .group { color: #8b919e; font-size: 11.5px; font-weight: 700; margin: 1
 .zrow .zp:disabled { visibility: hidden; }
 .zrow.orig { border-bottom: 1px solid var(--line); border-radius: 0; margin-bottom: 2px; }
 .zrow.orig:hover { background: none; }
+
+/* pdf.js가 글자 높이를 재려고 body에 붙이는 숨은 캔버스 - 숨기지 않으면 검은 판이 되어 화면을 밀어낸다 (pdf.js viewer.css 규칙) */
+.hiddenCanvasElement { position: absolute; top: 0; left: 0; width: 0; height: 0; display: none; }

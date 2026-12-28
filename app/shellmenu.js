@@ -31,7 +31,10 @@ function paths(app) {
     script: path.join(res, 'register.ps1'),
   };
 }
-const wantVersion = (app) => `${app.getVersion()}.0`;
+// 앱 버전이 아니라 함께 넣은 메뉴 패키지의 버전과 비교한다 (메뉴가 안 바뀐 판은 지난 서명 패키지를 그대로 쓴다)
+function wantVersion(app) {
+  try { return /<Identity [^>]*Version="([^"]+)"/.exec(fs.readFileSync(paths(app).manifest, 'utf8'))[1]; } catch { return `${app.getVersion()}.0`; }
+}
 
 async function status(app) {
   if (!supported()) return { supported: false, registered: false };
